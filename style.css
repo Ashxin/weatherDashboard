@@ -6,7 +6,7 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #4A90E2 0%, #7FB3D5 100%);
   min-height: 100vh;
   padding: 20px;
 }
@@ -27,11 +27,260 @@ header {
 
 header h1 {
   font-size: 2.5em;
-  color: #333;
+  color: #33495E;
   margin-bottom: 10px;
 }
 
 header p {
-  color: #666;
+  color: #7F8C8D;
   font-size: 1.1em;
+}
+
+.search-section {
+  margin-bottom: 30px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+}
+
+#cityInput {
+  flex: 1;
+  padding: 15px 20px;
+  border: 2px solid #BDC3C7;
+  border-radius: 12px;
+  font-size: 1em;
+  outline: none;
+  transition: all 0.3s;
+}
+
+#cityInput:focus {
+  border-color: #4A90E2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+#searchBtn {
+  padding: 15px 30px;
+  background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+}
+
+#searchBtn:hover {
+  background: linear-gradient(135deg, #357ABD 0%, #2E5F8C 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+}
+
+#searchBtn:active {
+  transform: translateY(0);
+}
+
+.search-icon {
+  font-size: 1.2em;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  background: #ECF0F1;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 20px;
+  border: 5px solid #4A90E2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+.loading p {
+  color: #7F8C8D;
+  font-size: 1.1em;
+}
+
+.error-message {
+  background: #E74C3C;
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0);}
+  25% {transform: translateX(-10px);}
+  75% {transform: translateX(10px);}
+}
+
+.error-message p {
+  font-size: 1.1em;
+  margin: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.current-weather {
+  background: linear-gradient(135deg, #4A90E2 0%, #7FB3D5 100%);
+  padding: 30px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.location-info h2 {
+  font-size: 2em;
+  margin-bottom: 5px;
+}
+
+.location-info p {
+  font-size: 5em;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.weather-icon-large {
+  font-size: 5em;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.weather-main{
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.temperature {
+  font-size: 5em;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.temp-unit {
+  font-size: 0.5em;
+  font-weight: normal;
+}
+
+#weatherDescription {
+  font-size: 1.5em;
+  text-transform: capitalize;
+  opacity: 0.95;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.detail-item {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.9em;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.detail-value {
+  display: block;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.forecast-section {
+  margin-bottom: 30px;
+}
+
+.forecast-section h2 {
+  color: #34495E;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+.forecast-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minma(150px, 1fr));
+  gap: 15px;
+}
+
+.saved-cities-section h2 {
+  color: #34495E;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+.saved-cities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.no-cities {
+  color: #95A5A6;
+  font-style: italic;
+  text-align: center;
+  padding: 40px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  #searchBtn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .temperature {
+    font-size: 4em;
+  }
+
+  .weather-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
