@@ -4,6 +4,8 @@ document.addEventListener("DOMContentLoaded", function() {
   const API_KEY = "5896a5fe66cceb33abab16e9b0ac185b";
   const API_BASE_URL = "https://api.openweathermap.org/data/2.5";
   
+  let savedCities = [];
+  let currentCity = "";
 
   const cityInput = document.querySelector("#cityInput");
   const searchBtn = document.querySelector("#searchBtn");
@@ -24,6 +26,14 @@ document.addEventListener("DOMContentLoaded", function() {
 
   const forecastSection = document.querySelector("#forecast");
   const forecastCards = document.querySelector("#forecastCards");
+
+  const saveCityBtn = document.querySelector("#saveCityBtn");
+  const savedCitiesList = document.querySelector("#savedCitiesList");
+
+
+  saveCityBtn.addEventListener("click", function() {
+    saveCity(currentCity);
+  });
 
   searchBtn.addEventListener("click", function() {
     let city = cityInput.value.trim();
@@ -71,6 +81,9 @@ document.addEventListener("DOMContentLoaded", function() {
     errorMessage.classList.add("hidden");
 
     cityName.textContent = data.name;
+
+    currentCity = data.name;
+
     country.textContent = data.sys.country;
 
     weatherEmoji.textContent = data.sys.country;
@@ -209,4 +222,82 @@ function getDayName(date) {
     errorMessage.classList.remove("hidden");
     currentWeather.classList.add("hidden");
   }
+
+  function saveCity(cityName) {
+    if(savedCities.includes(cityName)) {
+      alert("This city is already saved!");
+      return;
+    }
+
+    if(savedCities.length >= 5) {
+      alert("Maximum 5 cities allowed. Delete one to add more");
+      return;
+    }
+
+    savedCities.push(cityName);
+
+    localStorage.setItem("savedCities", JSON.stringify(savedCities));
+
+    displaySavedCities();
+  }
+
+  function displaySavedCities() {
+    savedCitiesList.innerHTML = "";
+
+    if(savedCities.length === 0) {
+      savedCitiesList.innerHTML = '<p class="no-cities">No saved cities yet. Search and save your favourites!</p>';
+      return;
+    }
+
+    savedCities.forEach(function(city) {
+      let cityTag = document.createElement("button");
+      cityTag.className = "city-tag";
+
+      cityTag.innerHTML = `
+        <span>${city}</span>
+        <button class="delete-city-btn" data-city="${city}">×</button>
+      `;
+
+      cityTag.addEventListener("click", function(event) {
+        if(!event.target.classList.contains("delete-city-btn")) {
+          cityInput.value = city;
+          getWeather(city);
+        }
+      });
+
+      let deleteBtn = cityTag.querySelector(".delete-city-btn");
+      deleteBtn.addEventListener("click", function(event) {
+        event.stopPropagation();
+        deleteCity(city);
+      });
+
+      savedCitiesList.appendChild(cityTag);
+    });
+  }
+
+  function deleteCity(cityName) {
+    savedCities = savedCities.filter(function(city) {
+      return city !== cityName;
+    });
+
+    localStorage.setItem("savedCities", JSON.stringify(savedCities));
+
+    displaySavedCities();
+  }
+
+  function loadSavedCities() {
+    let saved = localStorage.getItem("savedCities");
+
+    if(saved) {
+      try {
+        savedCities = JSON.parse(saved);
+        displaySavedCities();
+      } catch(error) {
+        console.log("Error loading saved cities:", error);
+        savedCities = [];     
+      }
+    }
+  }
+
+  loadSavedCities();
 });
